@@ -1,4 +1,29 @@
 {
   "page_intro": "Research updates, publications, forthcoming events and reviews.",
-  "items": []
+  "items": [
+    {
+      "date": "2026-12-11",
+      "category": "Other",
+      "title": "Nomination for the Felczak and Wereszycki Prize",
+      "description": "My book Rzeczpospolita uczonych was nominated for the 26th Wacław Felczak and Henryk Wereszycki Prize. I received the nomination diploma at the award ceremony in Kraków on 11 December.",
+      "url": "",
+      "link_label": ""
+    },
+    {
+      "date": "2026-11-17",
+      "category": "New publication",
+      "title": "New book: A History of the Fulbright Program in Poland",
+      "description": "My monograph on the history of the Fulbright Program in Poland has been published by Manchester University Press. It explores the role of academic exchange in Polish–American relations, the formation of transatlantic intellectual networks during the Cold War, and their legacy after 1989.",
+      "url": "https://manchesteruniversitypress.co.uk/9781526189998/",
+      "link_label": "Publisher"
+    },
+    {
+      "date": "2026-11-13",
+      "category": "Event",
+      "title": "ASEEES Annual Convention in Chicago",
+      "description": "At the 58th ASEEES Annual Convention in Chicago, I organised the panel “Uncivil Society in the Soviet West: Satellites, Non-Russian Republics, and Elite-Driven Sovereignty-Making” and presented the paper “In Search of a Ukrainian Tito: Ukrainian Exile and the Paradoxes of Soviet Ukrainian Quasi-Statehood.”",
+      "url": "",
+      "link_label": ""
+    }
+  ]
 }

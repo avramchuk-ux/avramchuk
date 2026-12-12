@@ -1,4 +1,20 @@
 {
   "page_intro": "Aktualności dotyczące badań, publikacji, wydarzeń, recenzji i wystąpień.",
-  "items": []
+  "items": [
+    {
+      "source_title": "Nomination for the Felczak and Wereszycki Prize",
+      "title": "Nominacja do Nagrody im. Wacława Felczaka i Henryka Wereszyckiego",
+      "description": "Moja książka Rzeczpospolita uczonych została nominowana do 26. edycji Nagrody im. Wacława Felczaka i Henryka Wereszyckiego. Dyplom nominacji odebrałem 11 grudnia podczas uroczystości w Krakowie."
+    },
+    {
+      "source_title": "New book: A History of the Fulbright Program in Poland",
+      "title": "Nowa książka o historii Programu Fulbrighta w Polsce",
+      "description": "Nakładem Manchester University Press ukazała się moja monografia o historii Programu Fulbrighta w Polsce. Książka ukazuje rolę wymiany akademickiej w stosunkach polsko-amerykańskich, kształtowanie się transatlantyckich sieci intelektualnych w okresie zimnej wojny oraz ich dziedzictwo po 1989 r."
+    },
+    {
+      "source_title": "ASEEES Annual Convention in Chicago",
+      "title": "Doroczna konferencja ASEEES w Chicago",
+      "description": "Podczas 58. dorocznej konferencji ASEEES w Chicago zorganizowałem panel „Uncivil Society in the Soviet West: Satellites, Non-Russian Republics, and Elite-Driven Sovereignty-Making” oraz wygłosiłem referat „In Search of a Ukrainian Tito: Ukrainian Exile and the Paradoxes of Soviet Ukrainian Quasi-Statehood”."
+    }
+  ]
 }

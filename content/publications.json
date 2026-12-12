@@ -67,6 +67,10 @@
         {
           "text": "2024 Leon Wasilewski Historical Award (4th edition), Freedom and Democracy Foundation.",
           "url": "https://wid.org.pl/znamy-zwyciezcow-iv-konkursu-o-nagrode-historyczna-im-leona-wasilewskiego/"
+        },
+        {
+          "text": "2026 – Nomination for the Wacław Felczak and Henryk Wereszycki Prize (26th edition).",
+          "url": ""
         }
       ]
     },
@@ -85,6 +89,25 @@
       ],
       "type": "Books & editions",
       "image": "/assets/uploads/m43-paradoks-istnienia-600.jpg",
+      "year": "2026",
+      "doi": ""
+    },
+    {
+      "meta": "Nowy Prometeusz 21 (2026), pp. 33–56. In Polish. [“Fraternizing with the Enemy”: Notes from Zbigniew Brzezinski’s Visit to Poland in 1958.]",
+      "bibtex": "",
+      "featured": false,
+      "url": "",
+      "link_label": "",
+      "pdf": "",
+      "title": "„Bratanie się z przeciwnikiem”. Notatki z wizyty Zbigniewa Brzezińskiego w Polsce w 1958 roku",
+      "tags": [
+        "Cold War",
+        "Zbigniew Brzezinski",
+        "Poland",
+        "Sovietology"
+      ],
+      "type": "Peer-reviewed articles",
+      "image": "",
       "year": "2026",
       "doi": ""
     },

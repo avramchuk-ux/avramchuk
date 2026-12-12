@@ -22,7 +22,7 @@
     'Podcasts & public history':'Podcasty i popularyzacja historii',
     'Essays & commentary':'Eseje i komentarze', 'Policy analysis':'Analizy eksperckie',
     'Research profile':'Profil badawczy', 'Current research':'Obecne badania',
-    'Featured book':'Nowa książka','Selected work':'Wybrane publikacje',
+    'Featured book':'Nowa książka','Latest book':'Najnowsza książka','Selected work':'Wybrane publikacje',
     'Explore research':'Poznaj badania','View publications':'Zobacz wszystkie publikacje',
     'Read more →':'Czytaj więcej →','About':'O mnie',
     'Related:':'Powiązane zagadnienia:','Publisher':'Wydawca','Published':'Opublikowana','Forthcoming':'W przygotowaniu',
@@ -68,6 +68,8 @@
   // Polish corrections are deliberately exact matches: edited CMS copy is never overwritten.
   const polishCopyFixes = {
     'Wyróżniona książka':'Nowa książka',
+    '2026 – Nomination for the Wacław Felczak and Henryk Wereszycki Prize (26th edition).':'2026 – Nominacja do Nagrody im. Wacława Felczaka i Henryka Wereszyckiego (26. edycja).',
+    '2024 Leon Wasilewski Historical Award (4th edition), Freedom and Democracy Foundation.':'2024 – Nagroda Historyczna im. Leona Wasilewskiego (4. edycja), Fundacja Wolność i Demokracja.',
     'Krótki wybór prac; pełna bibliografia znajduje się w zakładce Publikacje.':'Wybrane prace. Pełny wykaz znajduje się w zakładce Publikacje.',
     'Moje obecne badania obejmują cztery powiązane ze sobą obszary.':'Moje badania obejmują cztery powiązane obszary historii zimnej wojny.',
     'wyrachowaną otwartością władz PRL':'pragmatyczną otwartością władz PRL',
@@ -82,11 +84,6 @@
         if(t===original) return revised;
         if (original==='wyrachowaną otwartością władz PRL' && t.includes(original))
           t=t.replace(original,revised);
-      }
-      // Time-aware correction to a sentence written before the English book's November 2026 release.
-      if (t.includes('opublikowana po polsku w 2024 r., a po angielsku przez Manchester University Press w 2026 r.')) {
-        t=t.replace('opublikowana po polsku w 2024 r., a po angielsku przez Manchester University Press w 2026 r.',
-                    'opublikowana po polsku w 2024 r., ukaże się po angielsku nakładem Manchester University Press w listopadzie 2026 r.');
       }
       return t;
     }
