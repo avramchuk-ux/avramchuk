@@ -1,33 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://avramchuk.pl/</loc>
-  </url>
-  <url>
-    <loc>https://avramchuk.pl/about</loc>
-  </url>
-  <url>
-    <loc>https://avramchuk.pl/books</loc>
-  </url>
-  <url>
-    <loc>https://avramchuk.pl/research</loc>
-  </url>
-  <url>
-    <loc>https://avramchuk.pl/publications</loc>
-  </url>
-  <url>
-    <loc>https://avramchuk.pl/teaching</loc>
-  </url>
-  <url>
-    <loc>https://avramchuk.pl/talks</loc>
-  </url>
-  <url>
-    <loc>https://avramchuk.pl/cv</loc>
-  </url>
-  <url>
-    <loc>https://avramchuk.pl/news</loc>
-  </url>
-  <url>
-    <loc>https://avramchuk.pl/contact</loc>
-  </url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://avramchuk.pl/</loc><xhtml:link rel="alternate" hreflang="en" href="https://avramchuk.pl/"/><xhtml:link rel="alternate" hreflang="pl" href="https://avramchuk.pl/pl/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://avramchuk.pl/"/></url>
+  <url><loc>https://avramchuk.pl/about</loc><xhtml:link rel="alternate" hreflang="en" href="https://avramchuk.pl/about"/><xhtml:link rel="alternate" hreflang="pl" href="https://avramchuk.pl/pl/about"/><xhtml:link rel="alternate" hreflang="x-default" href="https://avramchuk.pl/about"/></url>
+  <url><loc>https://avramchuk.pl/books</loc><xhtml:link rel="alternate" hreflang="en" href="https://avramchuk.pl/books"/><xhtml:link rel="alternate" hreflang="pl" href="https://avramchuk.pl/pl/books"/><xhtml:link rel="alternate" hreflang="x-default" href="https://avramchuk.pl/books"/></url>
+  <url><loc>https://avramchuk.pl/research</loc><xhtml:link rel="alternate" hreflang="en" href="https://avramchuk.pl/research"/><xhtml:link rel="alternate" hreflang="pl" href="https://avramchuk.pl/pl/research"/><xhtml:link rel="alternate" hreflang="x-default" href="https://avramchuk.pl/research"/></url>
+  <url><loc>https://avramchuk.pl/publications</loc><xhtml:link rel="alternate" hreflang="en" href="https://avramchuk.pl/publications"/><xhtml:link rel="alternate" hreflang="pl" href="https://avramchuk.pl/pl/publications"/><xhtml:link rel="alternate" hreflang="x-default" href="https://avramchuk.pl/publications"/></url>
+  <url><loc>https://avramchuk.pl/teaching</loc><xhtml:link rel="alternate" hreflang="en" href="https://avramchuk.pl/teaching"/><xhtml:link rel="alternate" hreflang="pl" href="https://avramchuk.pl/pl/teaching"/><xhtml:link rel="alternate" hreflang="x-default" href="https://avramchuk.pl/teaching"/></url>
+  <url><loc>https://avramchuk.pl/talks</loc><xhtml:link rel="alternate" hreflang="en" href="https://avramchuk.pl/talks"/><xhtml:link rel="alternate" hreflang="pl" href="https://avramchuk.pl/pl/talks"/><xhtml:link rel="alternate" hreflang="x-default" href="https://avramchuk.pl/talks"/></url>
+  <url><loc>https://avramchuk.pl/cv</loc><xhtml:link rel="alternate" hreflang="en" href="https://avramchuk.pl/cv"/><xhtml:link rel="alternate" hreflang="pl" href="https://avramchuk.pl/pl/cv"/><xhtml:link rel="alternate" hreflang="x-default" href="https://avramchuk.pl/cv"/></url>
+  <url><loc>https://avramchuk.pl/news</loc><xhtml:link rel="alternate" hreflang="en" href="https://avramchuk.pl/news"/><xhtml:link rel="alternate" hreflang="pl" href="https://avramchuk.pl/pl/news"/><xhtml:link rel="alternate" hreflang="x-default" href="https://avramchuk.pl/news"/></url>
+  <url><loc>https://avramchuk.pl/contact</loc><xhtml:link rel="alternate" hreflang="en" href="https://avramchuk.pl/contact"/><xhtml:link rel="alternate" hreflang="pl" href="https://avramchuk.pl/pl/contact"/><xhtml:link rel="alternate" hreflang="x-default" href="https://avramchuk.pl/contact"/></url>
+  <url><loc>https://avramchuk.pl/pl/</loc><xhtml:link rel="alternate" hreflang="en" href="https://avramchuk.pl/"/><xhtml:link rel="alternate" hreflang="pl" href="https://avramchuk.pl/pl/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://avramchuk.pl/"/></url>
+  <url><loc>https://avramchuk.pl/pl/about</loc><xhtml:link rel="alternate" hreflang="en" href="https://avramchuk.pl/about"/><xhtml:link rel="alternate" hreflang="pl" href="https://avramchuk.pl/pl/about"/><xhtml:link rel="alternate" hreflang="x-default" href="https://avramchuk.pl/about"/></url>
+  <url><loc>https://avramchuk.pl/pl/books</loc><xhtml:link rel="alternate" hreflang="en" href="https://avramchuk.pl/books"/><xhtml:link rel="alternate" hreflang="pl" href="https://avramchuk.pl/pl/books"/><xhtml:link rel="alternate" hreflang="x-default" href="https://avramchuk.pl/books"/></url>
+  <url><loc>https://avramchuk.pl/pl/research</loc><xhtml:link rel="alternate" hreflang="en" href="https://avramchuk.pl/research"/><xhtml:link rel="alternate" hreflang="pl" href="https://avramchuk.pl/pl/research"/><xhtml:link rel="alternate" hreflang="x-default" href="https://avramchuk.pl/research"/></url>
+  <url><loc>https://avramchuk.pl/pl/publications</loc><xhtml:link rel="alternate" hreflang="en" href="https://avramchuk.pl/publications"/><xhtml:link rel="alternate" hreflang="pl" href="https://avramchuk.pl/pl/publications"/><xhtml:link rel="alternate" hreflang="x-default" href="https://avramchuk.pl/publications"/></url>
+  <url><loc>https://avramchuk.pl/pl/teaching</loc><xhtml:link rel="alternate" hreflang="en" href="https://avramchuk.pl/teaching"/><xhtml:link rel="alternate" hreflang="pl" href="https://avramchuk.pl/pl/teaching"/><xhtml:link rel="alternate" hreflang="x-default" href="https://avramchuk.pl/teaching"/></url>
+  <url><loc>https://avramchuk.pl/pl/talks</loc><xhtml:link rel="alternate" hreflang="en" href="https://avramchuk.pl/talks"/><xhtml:link rel="alternate" hreflang="pl" href="https://avramchuk.pl/pl/talks"/><xhtml:link rel="alternate" hreflang="x-default" href="https://avramchuk.pl/talks"/></url>
+  <url><loc>https://avramchuk.pl/pl/cv</loc><xhtml:link rel="alternate" hreflang="en" href="https://avramchuk.pl/cv"/><xhtml:link rel="alternate" hreflang="pl" href="https://avramchuk.pl/pl/cv"/><xhtml:link rel="alternate" hreflang="x-default" href="https://avramchuk.pl/cv"/></url>
+  <url><loc>https://avramchuk.pl/pl/news</loc><xhtml:link rel="alternate" hreflang="en" href="https://avramchuk.pl/news"/><xhtml:link rel="alternate" hreflang="pl" href="https://avramchuk.pl/pl/news"/><xhtml:link rel="alternate" hreflang="x-default" href="https://avramchuk.pl/news"/></url>
+  <url><loc>https://avramchuk.pl/pl/contact</loc><xhtml:link rel="alternate" hreflang="en" href="https://avramchuk.pl/contact"/><xhtml:link rel="alternate" hreflang="pl" href="https://avramchuk.pl/pl/contact"/><xhtml:link rel="alternate" hreflang="x-default" href="https://avramchuk.pl/contact"/></url>
 </urlset>

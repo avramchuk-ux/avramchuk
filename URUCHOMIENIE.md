@@ -3,7 +3,7 @@
 1. Załóż repozytorium na GitHubie, np. `academic-website`.
 2. Wgraj zawartość tej paczki do głównego katalogu repozytorium.
 3. W Netlify wybierz import projektu z GitHub i wskaż repozytorium.
-4. Nie wpisuj komendy build; katalog publikacji to `.`.
+4. Plik `netlify.toml` ustawia komendę `node scripts/build-content.cjs` oraz katalog publikacji `dist`. Nie trzeba zmieniać ustawień ręcznie, o ile nie ma osobnych nadpisań dla wdrożenia produkcyjnego.
 5. Po wdrożeniu włącz w Netlify **Identity**.
 6. Ustaw **Invite only**.
 7. Włącz **Git Gateway**.

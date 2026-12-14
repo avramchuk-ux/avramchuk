@@ -1,7 +1,7 @@
 /* EN/PL support: shared bibliographic records + editable Polish overlays. */
 (() => {
   'use strict';
-  const pl = document.documentElement.lang === 'pl' || /^\/pl(?:\/|$)/.test(location.pathname);
+  const pl = typeof document==='undefined' || document.documentElement.lang === 'pl' || /^\/pl(?:\/|$)/.test(location.pathname);
   const prefix = pl ? '../' : '';
   const mappings = {
     'Home':'Strona główna','About':'O mnie','News':'Aktualności','Research':'Badania','Publications':'Publikacje',
@@ -186,10 +186,11 @@
     }
     return correctPolishCopy(result);
   }
+  if(typeof module!=='undefined'&&module.exports){module.exports={merge,tr};return;}
   async function localizeData(name, source) {
     if (!pl) return source;
     try {
-      const r=await fetch(`${prefix}content/pl/${name}.json`,{cache:'no-store'});
+      const r=await fetch(`/content/pl/${name}.json`);
       if (!r.ok) return source;
       return merge(name, source, await r.json());
     } catch (error) { console.warn('Polish content unavailable:',name,error);return source; }
@@ -198,11 +199,15 @@
 
   // EN/PL language menu and SEO links on every page, including legacy /books.html.
   function languageLinks(){
-    const current = location.pathname.split('/').pop() || 'index.html';
-    const page = /^(index|about|research|publications|teaching|talks|news|contact|cv|books)\.html$/.test(current) ? current : 'index.html';
-    const origin = location.origin;
-    const en = `${origin}/${page === 'index.html' ? '' : page}`;
-    const polish = `${origin}/pl/${page === 'index.html' ? '' : page}`;
+    // Works with /about, /about.html and either language; keep preview navigation local.
+    const current=location.pathname.replace(/\/$/,'').split('/').pop()||'index';
+    const stem=current.replace(/\.html$/,'');
+    const page=/^(about|research|publications|teaching|talks|news|contact|cv|books)$/.test(stem)?stem:'';
+    const built=!!document.getElementById('avramchuk-content');
+    const suffix=page?(built?page:page+'.html'):'';
+    const origin=location.origin;
+    const en=`${origin}/${suffix}`;
+    const polish=`${origin}/pl/${suffix}`;
     [['en',en],['pl',polish],['x-default',en]].forEach(([lang,href])=>{
       if (!document.querySelector(`link[rel="alternate"][hreflang="${lang}"]`)){
         const link = document.createElement('link');link.rel='alternate';link.hreflang=lang;link.href=href;document.head.append(link);
@@ -299,10 +304,28 @@
     input.value=term;
     input.dispatchEvent(new Event('input',{bubbles:true}));
   }
+  function normalizeLinks(){
+    if(!document.getElementById('avramchuk-content'))return;
+    document.querySelectorAll('a[href]').forEach(a=>{
+      const raw=a.getAttribute('href');
+      if(!raw||raw.startsWith('#'))return;
+      try{
+        // Generated legacy links are relative to the language root, even if a URL has a trailing slash.
+        const local=raw.match(/^(index|about|books|research|publications|teaching|talks|cv|news|contact)\.html([?#].*)?$/);
+        if(local){const next='/'+(pl?'pl/':'')+(local[1]==='index'?'':local[1])+(local[2]||'');if(raw!==next)a.setAttribute('href',next);return;}
+        const u=new URL(raw,location.href);
+        if(u.origin!==location.origin)return;
+        const match=u.pathname.match(/^\/(pl\/)?(index|about|books|research|publications|teaching|talks|cv|news|contact)\.html$/);
+        if(!match)return;
+        const next='/'+(match[1]||'')+(match[2]==='index'?'':match[2])+u.search+u.hash;
+        if(raw!==next)a.setAttribute('href',next);
+      }catch(e){}
+    });
+  }
   function refresh(){
     if (pending) return;
     pending=true;
-    requestAnimationFrame(()=>{pending=false;addSwitcher();applyTranslations();applyNewsDeepLink();});
+    requestAnimationFrame(()=>{pending=false;addSwitcher();applyTranslations();normalizeLinks();applyNewsDeepLink();});
   }
   function init(){
     refresh();

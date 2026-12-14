@@ -27,7 +27,7 @@ The website files live in a GitHub repository. Netlify hosts the site for free a
 
 1. Sign in to Netlify (you can use your GitHub account).
 2. Choose **Add new project / Import an existing project** and select the GitHub repository.
-3. No build command is needed. The publish directory is `.` (the repository root); `netlify.toml` already contains this setting.
+3. The build command is `node scripts/build-content.cjs` and the publish directory is `dist`. Both settings are already in `netlify.toml`. The dependency-free build reads the current CMS JSON, embeds the data, renders both homepages and generates the bilingual sitemap.
 4. Deploy the site.
 
 ### 3. Enable the CMS login
@@ -63,7 +63,7 @@ Open `/admin/` and add:
 
 ## Local preview
 
-Because pages load content JSON with JavaScript, do not open `index.html` by double-clicking it. Run a tiny local web server in this folder, for example:
+For a quick preview of the source templates, run a local server; do not open `index.html` by double-clicking it. For the generated production HTML, run `node scripts/build-content.cjs` (Node.js 18+); inspect `dist/`. Netlify handles the clean URLs and redirects in production. Run a tiny local web server in this folder, for example:
 
 `python3 -m http.server 8000`
 

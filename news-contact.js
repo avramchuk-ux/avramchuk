@@ -6,6 +6,7 @@
   const text = (node, value) => { if(node && value !== undefined && value !== null) node.textContent = value; };
   const validLink = raw => {
     try {
+      if(!clean(raw))return null;
       const u = new URL(clean(raw), window.location.href);
       return ['https:', 'http:'].includes(u.protocol) ? u.href : null;
     } catch { return null; }
@@ -32,12 +33,12 @@
     if(!nav) return false;
     if(nav.dataset.updatedNav === '1') return true;
     const prior = new Map([...nav.querySelectorAll('a[href]')].map(a => [a.getAttribute('href').split('?')[0].replace(/^.*\//,''), a]));
-    const here = window.location.pathname.split('/').pop() || 'index.html';
+    const here = (window.location.pathname.replace(/\/$/,'').split('/').pop() || 'index').replace(/\.html$/,'');
     const links = navItems.map(([path, label]) => {
       const a = prior.get(path) || document.createElement('a');
       a.href = path;
       a.textContent = label;
-      if(here === path) a.setAttribute('aria-current', 'page');
+      if(here === path.replace(/\.html$/,'')) a.setAttribute('aria-current', 'page');
       else a.removeAttribute('aria-current');
       return a;
     });
@@ -64,12 +65,9 @@
   }
 
   async function loadJson(path) {
-    const prefix=window.AvramchukI18n?.prefix||'';
-    const response = await fetch(prefix+path, {cache:'no-store'});
-    if(!response.ok) throw new Error(`${path}: ${response.status}`);
-    const data=await response.json();
     const name=path.match(/content\/([^/]+)\.json$/)?.[1];
-    return name && window.AvramchukI18n ? await window.AvramchukI18n.merge(name,data) : data;
+    if(!name)throw new Error('Unexpected content path: '+path);
+    return window.AvramchukLoad(name);
   }
 
   function formatDate(s) {
@@ -169,6 +167,7 @@
   const rootPath = (window.AvramchukI18n?.prefix||'')+'content/';
   const safeUrl = raw => {
     try {
+      if(!String(raw||'').trim())return '';
       const u = new URL(String(raw || '').trim(), location.href);
       return /^(https?:)$/.test(u.protocol) ? u.href : '';
     } catch { return ''; }
@@ -292,10 +291,7 @@
     const kinds = [ ['publications.json','pub'],['books.json','book'] ];
     await Promise.all(kinds.map(async ([file,key])=>{
       try{
-        const response=await fetch(rootPath+file,{cache:'no-store'});
-        if(!response.ok)return;
-        const data=await response.json();
-        const localized=window.AvramchukI18n?await window.AvramchukI18n.merge(file.replace('.json',''),data):data;
+        const localized=await window.AvramchukLoad(file.replace('.json',''));
         for (const entry of (Array.isArray(localized.items)?localized.items:[])) {
           if(entry && entry.title && Array.isArray(entry.highlights))lookup.set(`${key}:${norm(entry.title)}`,entry.highlights);
         }
@@ -342,16 +338,13 @@
     return el;
   };
   const safeUrl = s => {
-    try { const u=new URL(String(s||''), location.href); return /^https?:$/.test(u.protocol)?u.href:''; }
+    try { if(!String(s||'').trim())return '';const u=new URL(String(s||''), location.href); return /^https?:$/.test(u.protocol)?u.href:''; }
     catch {return '';}
   };
   async function getItems(path){
     try {
-      const response=await fetch(path,{cache:'no-store'});
-      if(!response.ok) return [];
-      const data=await response.json();
       const name=path.match(/content\/([^/]+)\.json$/)?.[1];
-      const localized=name && window.AvramchukI18n ? await window.AvramchukI18n.merge(name,data) : data;
+      const localized=await window.AvramchukLoad(name);
       return Array.isArray(localized.items) ? localized.items : [];
     } catch(err){console.warn('Public History: unable to load '+path,err);return [];}
   }

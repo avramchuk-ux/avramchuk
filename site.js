@@ -2,7 +2,32 @@ const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelect
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c]));
 const paras=s=>String(s||'').split(/\n\s*\n/).filter(Boolean).map(p=>`<p>${esc(p).replace(/\n/g,'<br>')}</p>`).join('');
 const link=(url,label,cls='')=>url?`<a ${cls?`class="${cls}"`:''} href="${esc(url)}" target="_blank" rel="noopener">${esc(label)}</a>`:'';
-async function load(name){const prefix=window.AvramchukI18n?.prefix||'';const r=await fetch(`${prefix}content/${name}.json`,{cache:'no-store'});if(!r.ok)throw new Error(`${name}: ${r.status}`);const data=await r.json();return window.AvramchukI18n?await window.AvramchukI18n.merge(name,data):data}
+// Production pages carry their current CMS data, generated at deploy time.
+// A direct JSON fetch remains available for an unbuilt local preview.
+let embeddedData;
+const dataRequests=new Map();
+function getEmbeddedData(){
+  if(embeddedData!==undefined)return embeddedData;
+  try{embeddedData=JSON.parse(document.getElementById('avramchuk-content')?.textContent||'null');}
+  catch(e){console.warn('Invalid embedded content',e);embeddedData=null;}
+  return embeddedData;
+}
+async function load(name){
+  const data=getEmbeddedData();
+  if(data && Object.hasOwn(data,name))return data[name];
+  if(!dataRequests.has(name)){
+    const request=(async()=>{
+      const r=await fetch(`/content/${name}.json`);
+      if(!r.ok)throw new Error(`${name}: ${r.status}`);
+      const data=await r.json();
+      return window.AvramchukI18n?await window.AvramchukI18n.merge(name,data):data;
+    })();
+    dataRequests.set(name,request);
+    request.catch(()=>dataRequests.delete(name));
+  }
+  return dataRequests.get(name);
+}
+if(typeof window!=='undefined')window.AvramchukLoad=load;
 function setText(sel,text){const el=$(sel);if(el&&text)el.textContent=text}
 function imageOrPlaceholder(src,kind='portrait'){if(src)return `<img class="${kind==='cover'?'book-cover':'portrait'}" src="${esc(src)}" alt="">`;return kind==='cover'?`<div class="cover-placeholder"><small>Book cover</small><strong>Upload cover in /admin</strong><small>Image</small></div>`:`<div class="portrait-placeholder"><span>OA</span></div>`}
 function optionalImg(src,cls,alt=''){return src?`<img class="${cls}" src="${esc(src)}" alt="${esc(alt)}">`:''}
@@ -11,18 +36,32 @@ function globalUI(site){$$('[data-site-name]').forEach(e=>e.textContent=site.nam
  const btn=$('.menu-toggle'), nav=$('.nav-links'); if(btn&&nav&&!btn.dataset.ready){btn.dataset.ready='1';btn.addEventListener('click',()=>{nav.classList.toggle('open');btn.setAttribute('aria-expanded',nav.classList.contains('open'))})}}
 function headerFooter(){return `<header class="site-header"><div class="container nav"><a class="brand" href="index.html" data-site-name>Oleksandr Avramchuk</a><button class="menu-toggle" aria-label="Menu" aria-expanded="false">☰</button><nav class="nav-links" aria-label="Main navigation"><a href="books.html">Books</a><a href="research.html">Research</a><a href="publications.html">Publications</a><a href="teaching.html">Teaching</a><a href="talks.html">Talks &amp; Media</a><a href="about.html">About</a><a href="cv.html">CV</a></nav></div></header>`}
 function footer(){return `<footer><div class="container footer-grid"><div><span data-site-name>Oleksandr Avramchuk</span> · <span data-institution>University of Warsaw</span></div><div id="footer-links">Add contact links in /admin</div></div></footer>`}
-async function render(){document.body.insertAdjacentHTML('afterbegin',headerFooter());document.body.insertAdjacentHTML('beforeend',footer());try{const site=await load('site');globalUI(site);const page=document.body.dataset.page;if(page==='home')await home(site);if(page==='books')await booksPage();if(page==='research')await researchPage();if(page==='publications')await pubsPage();if(page==='teaching')await teachingPage();if(page==='talks')await talksPage();if(page==='about')await aboutPage();if(page==='cv')await cvPage();}catch(e){console.error(e);const m=$('main');if(m)m.innerHTML=`<div class="container" style="padding:5rem 0"><div class="error-box"><strong>Content could not be loaded.</strong><br>Open this site through a web server (not directly as a local file), or check the JSON files in <code>content/</code>.</div></div>`}}
-async function home(site){
-  const [books,research,pubs]=await Promise.all([load('books'),load('research'),load('publications')]);
-  setText('#hero-eyebrow',site.eyebrow);setText('#hero-name',site.name);setText('#hero-tagline',site.tagline);setText('#hero-intro',site.intro);$('#hero-portrait').innerHTML=imageOrPlaceholder(site.portrait,'portrait');setText('#feature-label',site.home_feature_label);
-  const fb=books.items.find(x=>x.featured)||books.items[0];
+async function render(){
+  if(!$('.site-header'))document.body.insertAdjacentHTML('afterbegin',headerFooter());
+  if(!$('footer'))document.body.insertAdjacentHTML('beforeend',footer());
+  const page=document.body.dataset.page;
+  let site={};
+  try{site=await load('site');}catch(e){console.warn('Profile data unavailable; preserving existing content',e);}
+  globalUI(site);
+  try{
+    if(page==='home')await home(site);
+    if(page==='books')await booksPage();if(page==='research')await researchPage();if(page==='publications')await pubsPage();
+    if(page==='teaching')await teachingPage();if(page==='talks')await talksPage();if(page==='about')await aboutPage();if(page==='cv')await cvPage();
+  }catch(e){console.error('Page content unavailable:',page,e);/* Do not erase existing HTML. */}
+}
+async function home(site,datasets,root=document){
+  const $=s=>root.querySelector(s);
+  const setText=(sel,value)=>{const el=$(sel);if(el&&value)el.textContent=value;};
+  const [books,research,pubs]=datasets||await Promise.all(['books','research','publications'].map(name=>load(name).catch(e=>{console.warn('Home section unavailable:',name,e);return null;})));
+  setText('#hero-eyebrow',site.eyebrow);setText('#hero-name',site.name);setText('#hero-tagline',site.tagline);setText('#hero-intro',site.intro);if(site.portrait)$('#hero-portrait').innerHTML=imageOrPlaceholder(site.portrait,'portrait');setText('#feature-label',site.home_feature_label);
+  const fb=books?.items?.find(x=>x.featured)||books?.items?.[0];
   if(fb){
     const shortDesc=String(fb.description||'').split(/\n\s*\n/).filter(Boolean)[0]||'';
     $('#feature-book').innerHTML=`<div class="home-feature-book ${fb.cover?'':'no-thumb'}">${fb.cover?`<div>${optionalImg(fb.cover,'home-feature-cover',fb.title)}</div>`:''}<div class="home-feature-copy"><div class="compact-status">${esc(fb.status||'Book')}</div><h2>${esc(fb.title)}</h2>${fb.subtitle?`<h3><em>${esc(fb.subtitle)}</em></h3>`:''}<div class="meta">${esc([fb.publisher,fb.publication_note||fb.year].filter(Boolean).join(' · '))}</div>${shortDesc?`<p>${esc(shortDesc)}</p>`:''}<div class="publication-links"><a href="books.html#${esc(fb.id)}">About</a>${fb.external_url?link(fb.external_url,fb.link_label||'Publisher'):''}</div></div></div>`;
   }
   setText('#research-heading',site.home_research_heading);setText('#research-intro',site.home_research_intro);
-  $('#research-grid').innerHTML=research.items.slice(0,4).map(x=>`<article class="research-compact-item"><div class="research-compact-number">${esc(x.number)}</div><div><h3>${esc(x.title)}</h3><p>${esc(x.summary)}</p><a href="research.html#${esc(x.id)}">Read more →</a></div></article>`).join('');
-  setText('#pub-heading',site.publications_heading);setText('#pub-intro',site.publications_intro);const fp=pubs.items.filter(x=>x.featured).slice(0,5);$('#home-pubs').innerHTML=fp.map(x=>`<li class="pub-item"><div class="pub-title">${esc(x.title)}</div><div class="meta">${esc(x.meta||x.year||'')}</div></li>`).join('');$('#theme-tags').textContent=(site.theme_tags||[]).join(' · ')
+  if(Array.isArray(research?.items))$('#research-grid').innerHTML=research.items.slice(0,4).map(x=>`<article class="research-compact-item"><div class="research-compact-number">${esc(x.number)}</div><div><h3>${esc(x.title)}</h3><p>${esc(x.summary)}</p><a href="research.html#${esc(x.id)}">Read more →</a></div></article>`).join('');
+  setText('#pub-heading',site.publications_heading);setText('#pub-intro',site.publications_intro);const fp=pubs?.items?.filter(x=>x.featured).slice(0,5);if(fp)$('#home-pubs').innerHTML=fp.map(x=>`<li class="pub-item"><div class="pub-title">${esc(x.title)}</div><div class="meta">${esc(x.meta||x.year||'')}</div></li>`).join('');if(site.theme_tags)$('#theme-tags').textContent=site.theme_tags.join(' · ')
 }
 
 async function booksPage(){
@@ -182,6 +221,8 @@ async function talksPage(){
 
 async function aboutPage(){const d=await load('about');setText('#page-intro',d.page_intro);$('#about-body').innerHTML=(d.paragraphs||[]).map(p=>`<p>${esc(p)}</p>`).join('');setText('#short-bio',d.short_bio);setText('#organizer-note',d.organizer_note);$('#about-photo').innerHTML=imageOrPlaceholder(d.portrait,'portrait')}
 async function cvPage(){const d=await load('cv');setText('#page-intro',d.page_intro);setText('#updated',d.last_updated?`Last updated: ${d.last_updated}`:'');const b=$('#cv-download');if(d.pdf){b.href=d.pdf;b.classList.remove('disabled');b.textContent='Download CV — PDF'}else{b.removeAttribute('href');b.textContent='Upload CV PDF in /admin'}setText('#cv-note',d.note);$('#appointments').innerHTML=(d.appointments||[]).length?(d.appointments||[]).map(x=>`<li><strong>${esc(x.position)}</strong><br>${esc(x.institution)}${x.period?`<div class="meta">${esc(x.period)}</div>`:''}</li>`).join(''):'<li class="empty">Add appointments in /admin.</li>';$('#education').innerHTML=(d.education||[]).length?d.education.map(x=>`<li><strong>${esc(x.degree)}</strong><br>${esc(x.institution)}${x.year?`<div class="meta">${esc(x.year)}</div>`:''}</li>`).join(''):'<li class="empty">Add education in /admin.</li>';$('#areas').innerHTML=(d.research_areas||[]).map(x=>`<span class="tag">${esc(x)}</span>`).join('')}
+if(typeof module!=='undefined'&&module.exports){module.exports={home,esc,headerFooter,footer};}
+else {
 document.addEventListener('DOMContentLoaded',render);
 
 
@@ -277,9 +318,7 @@ document.addEventListener('DOMContentLoaded',render);
     if (loadPromise) return loadPromise;
     loadPromise = Promise.all(FILES.map(async key => {
       try {
-        const response = await fetch(`${window.AvramchukI18n?.prefix||''}content/${key}.json`, {cache: 'no-store'});
-        if (!response.ok) throw new Error(`HTTP ${response.status}`);
-        const data=await response.json();return [key,window.AvramchukI18n?await window.AvramchukI18n.merge(key,data):data];
+        return [key,await load(key)];
       } catch (e) {
         console.warn(`[Site search] ${key}.json unavailable`, e);
         return [key, null];
@@ -559,7 +598,7 @@ document.addEventListener('DOMContentLoaded',render);
 (() => {
   if (document.querySelector('script[data-news-contact-module]')) return;
   const script = document.createElement('script');
-  script.src = `${window.AvramchukI18n?.prefix||''}news-contact.js`;
+  script.src = '/news-contact.js';
   script.setAttribute('data-news-contact-module', '');
   document.head.appendChild(script);
 })();
@@ -568,3 +607,5 @@ document.addEventListener('DOMContentLoaded',render);
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 })();
+
+} // browser-only enhancements

@@ -1,2 +1,25 @@
 https://oleksandr-avramchuk.netlify.app/index.html https://avramchuk.pl/ 301!
 https://oleksandr-avramchuk.netlify.app/* https://avramchuk.pl/:splat 301!
+
+# Consolidate public page aliases; leave CMS, verification files and assets alone.
+/index.html / 301!
+/about.html /about 301!
+/books.html /books 301!
+/research.html /research 301!
+/publications.html /publications 301!
+/teaching.html /teaching 301!
+/talks.html /talks 301!
+/cv.html /cv 301!
+/news.html /news 301!
+/contact.html /contact 301!
+/pl/index.html /pl/ 301!
+/pl/about.html /pl/about 301!
+/pl/books.html /pl/books 301!
+/pl/research.html /pl/research 301!
+/pl/publications.html /pl/publications 301!
+/pl/teaching.html /pl/teaching 301!
+/pl/talks.html /pl/talks 301!
+/pl/cv.html /pl/cv 301!
+/pl/news.html /pl/news 301!
+/pl/contact.html /pl/contact 301!
+/pl /pl/ 301

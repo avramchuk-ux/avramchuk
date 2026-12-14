@@ -1,10 +1,14 @@
 [build]
-  publish = "."
+  command = "node scripts/build-content.cjs"
+  publish = "dist"
+
+[build.processing.html]
+  pretty_urls = false
 
 [[headers]]
   for = "/content/*"
   [headers.values]
-    Cache-Control = "no-cache, no-store, must-revalidate"
+    Cache-Control = "public, max-age=0, must-revalidate"
 
 [[headers]]
   for = "/admin/*"
