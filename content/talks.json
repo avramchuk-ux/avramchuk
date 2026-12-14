@@ -2,6 +2,15 @@
   "page_intro": "Academic talks, public lectures, media appearances, public history, commentary, and policy-oriented writing.",
   "items": [
     {
+      "type": "Media & interviews",
+      "title": "Martial Law in Poland and the Cold War",
+      "venue": "Polish Press Agency (PAP) / Dzieje.pl",
+      "date": "13 December 2026",
+      "description": "Interview in Polish on the international dimensions of martial law and its consequences for US–Soviet relations.",
+      "url": "https://dzieje.pl/wywiad/dr-oleksandr-avramchuk-jedna-z-konsekwencji-stanu-wojennego-byla-zmiana-sposobu-myslenia-w",
+      "link_label": "Read"
+    },
+    {
       "type": "Academic talks & conference papers",
       "title": "In Search of a Ukrainian Tito: Ukrainian Exile and the Paradoxes of Soviet Ukrainian Quasi-Statehood",
       "venue": "ASEEES 58th Annual Convention, Chicago",

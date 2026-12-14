@@ -2,9 +2,17 @@
   "page_intro": "Aktualności dotyczące badań, publikacji, wydarzeń, recenzji i wystąpień.",
   "items": [
     {
+      "source_title": "Martial law in Poland and the international history of the Cold War",
+      "title": "Stan wojenny w Polsce w perspektywie międzynarodowej historii zimnej wojny",
+      "description": "Z okazji 45. rocznicy wprowadzenia stanu wojennego udzieliłem Polskiej Agencji Prasowej wywiadu na temat międzynarodowych uwarunkowań polskiego kryzysu lat 1980–1981, gospodarczych ograniczeń sowieckiej polityki zagranicznej oraz ewolucji amerykańskiego myślenia o przyszłości Europy Wschodniej.",
+      "link_label": "Czytaj więcej"
+    },
+    {
       "source_title": "Nomination for the Felczak and Wereszycki Prize",
       "title": "Nominacja do Nagrody im. Wacława Felczaka i Henryka Wereszyckiego",
-      "description": "Moja książka Rzeczpospolita uczonych została nominowana do 26. edycji Nagrody im. Wacława Felczaka i Henryka Wereszyckiego. Dyplom nominacji odebrałem 11 grudnia podczas uroczystości w Krakowie."
+      "description": "Moja książka Rzeczpospolita uczonych została nominowana do 26. edycji Nagrody im. Wacława Felczaka i Henryka Wereszyckiego. Dyplom nominacji odebrałem 11 grudnia podczas uroczystości w Krakowie. Do tegorocznej edycji konkursu zgłoszono 27 książek.",
+      "url": "https://mck.krakow.pl/wreczenie-nagrod-im-waclawa-felczaka-i-henryka-wereszyckiego-za-najlepsza-polskojezyczna-ksiazke-o-historii-europy-srodkowej/",
+      "link_label": "Czytaj więcej"
     },
     {
       "source_title": "New book: A History of the Fulbright Program in Poland",
@@ -14,7 +22,8 @@
     {
       "source_title": "ASEEES Annual Convention in Chicago",
       "title": "Doroczna konferencja ASEEES w Chicago",
-      "description": "Podczas 58. dorocznej konferencji ASEEES w Chicago zorganizowałem panel „Uncivil Society in the Soviet West: Satellites, Non-Russian Republics, and Elite-Driven Sovereignty-Making” oraz wygłosiłem referat „In Search of a Ukrainian Tito: Ukrainian Exile and the Paradoxes of Soviet Ukrainian Quasi-Statehood”."
+      "description": "Podczas 58. dorocznej konferencji ASEEES w Chicago zorganizowałem panel „Uncivil Society in the Soviet West: Satellites, Non-Russian Republics, and Elite-Driven Sovereignty-Making” oraz wygłosiłem referat „In Search of a Ukrainian Tito: Ukrainian Exile and the Paradoxes of Soviet Ukrainian Quasi-Statehood”.",
+      "link_label": "Czytaj więcej"
     }
   ]
 }

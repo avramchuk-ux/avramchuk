@@ -11,6 +11,17 @@
       return ['https:', 'http:'].includes(u.protocol) ? u.href : null;
     } catch { return null; }
   };
+  // News CMS URLs are external links; reject empty, relative and placeholder values.
+  const validNewsLink = raw => {
+    const value = clean(raw);
+    if (!/^https?:\/\//i.test(value)) return null;
+    try {
+      const u = new URL(value);
+      if (!['http:', 'https:'].includes(u.protocol) || !u.hostname || u.username || u.password) return null;
+      if (['example.com','example.org','example.net','localhost'].includes(u.hostname.toLowerCase())) return null;
+      return u.href;
+    } catch { return null; }
+  };
   const item = (tag, cls, value) => {
     const n = document.createElement(tag);
     if(cls) n.className = cls;
@@ -104,10 +115,11 @@
           if(n.category) right.append(item('div','news-category',window.AvramchukI18n?.tr(n.category)||n.category));
           right.append(item('h2','',n.title));
           if(n.description) right.append(item('p','',n.description));
-          const url=validLink(n.url);
+          const url=validNewsLink(n.url);
           if(url){
             const row=item('div','publication-links');
-            const a=item('a','',window.AvramchukI18n?.tr(n.link_label||'Read more')||n.link_label||'Read more');
+            const label=clean(n.link_label)||'Read more';
+            const a=item('a','',window.AvramchukI18n?.tr(label)||label);
             a.href=url;a.rel='noopener noreferrer';a.target='_blank';
             row.append(a);right.append(row);
           }

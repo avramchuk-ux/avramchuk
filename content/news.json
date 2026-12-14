@@ -2,12 +2,20 @@
   "page_intro": "Research updates, publications, forthcoming events and reviews.",
   "items": [
     {
+      "date": "2026-12-13",
+      "category": "Media appearance",
+      "title": "Martial law in Poland and the international history of the Cold War",
+      "description": "On the occasion of the 45th anniversary of the introduction of martial law in Poland, I spoke to the Polish Press Agency (PAP) about the international dimensions of the Polish crisis of 1980–1981, the economic constraints on Soviet foreign policy, and changing American perceptions of Eastern Europe’s future.",
+      "url": "https://dzieje.pl/wywiad/dr-oleksandr-avramchuk-jedna-z-konsekwencji-stanu-wojennego-byla-zmiana-sposobu-myslenia-w",
+      "link_label": "Read more"
+    },
+    {
       "date": "2026-12-11",
       "category": "Other",
       "title": "Nomination for the Felczak and Wereszycki Prize",
-      "description": "My book Rzeczpospolita uczonych was nominated for the 26th Wacław Felczak and Henryk Wereszycki Prize. I received the nomination diploma at the award ceremony in Kraków on 11 December.",
-      "url": "",
-      "link_label": ""
+      "description": "My book Rzeczpospolita uczonych was nominated for the 26th Wacław Felczak and Henryk Wereszycki Prize. I received the nomination diploma at the award ceremony in Kraków on 11 December. A total of 27 books were submitted for this edition of the prize.",
+      "url": "https://mck.krakow.pl/en/wreczenie-nagrod-im-waclawa-felczaka-i-henryka-wereszyckiego-za-najlepsza-polskojezyczna-ksiazke-o-historii-europy-srodkowej/",
+      "link_label": "Read more"
     },
     {
       "date": "2026-11-17",
@@ -22,8 +30,8 @@
       "category": "Event",
       "title": "ASEEES Annual Convention in Chicago",
       "description": "At the 58th ASEEES Annual Convention in Chicago, I organised the panel “Uncivil Society in the Soviet West: Satellites, Non-Russian Republics, and Elite-Driven Sovereignty-Making” and presented the paper “In Search of a Ukrainian Tito: Ukrainian Exile and the Paradoxes of Soviet Ukrainian Quasi-Statehood.”",
-      "url": "",
-      "link_label": ""
+      "url": "https://www.herder-institut.de/de/aktuelles/neuigkeiten/tatsiana-astrouskaya-und-ewelina-wozniak-bei-der-aseees-convention-2026",
+      "link_label": "Read more"
     }
   ]
 }
