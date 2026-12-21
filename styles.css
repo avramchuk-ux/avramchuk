@@ -290,3 +290,13 @@ body[data-page="books"] main>section{padding:3rem 0 5rem}
 .book-note-panel blockquote{padding-left:.6rem;border-left:1px solid var(--line)}
 .book-note-label{color:var(--muted)}
 .book-note-panel .publication-links{margin-top:.3rem}
+
+/* Optional 16:9 thumbnails in Talks & Media. No reserved space without an image. */
+.compact-talk-item.has-thumbnail{grid-template-columns:110px minmax(0,1fr) clamp(120px,20%,180px)}
+.talk-thumbnail-wrap{min-width:0;align-self:start}
+.talk-thumbnail-wrap a{display:block;color:inherit}
+.talk-thumbnail-wrap a:focus-visible{outline:2px solid var(--wine);outline-offset:3px}
+.talk-thumbnail{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border:1px solid var(--line);border-radius:3px}
+.book-note-source{margin-top:.22rem;font-size:.74rem;line-height:1.45;color:var(--muted)}
+@media(max-width:700px){.compact-talk-item.has-thumbnail{grid-template-columns:90px minmax(0,1fr) 120px}}
+@media(max-width:520px){.compact-talk-item.has-thumbnail{grid-template-columns:1fr;gap:.45rem}.talk-thumbnail-wrap{width:min(180px,100%)}}

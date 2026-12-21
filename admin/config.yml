@@ -64,7 +64,17 @@ collections:
               - { label: "Button label", name: "link_label", widget: "string", required: false, hint: "e.g. MANCHESTER, WUW, PROJECT" }
               - { label: "Description", name: "description", widget: "text" }
               - { label: "DOI", name: "doi", widget: "string", required: false, hint: "e.g. 10.7765/9781526190000" }
-              - { label: "Book presentation recording URL", name: "recording_url", widget: "string", required: false }
+              - label: "Book presentations and recordings (shared EN/PL)"
+                name: "presentations"
+                widget: "list"
+                required: false
+                summary: "{{fields.title}}"
+                fields:
+                  - { label: "Title", name: "title", widget: "string" }
+                  - { label: "Title in Polish (optional)", name: "title_pl", widget: "string", required: false }
+                  - { label: "Date / venue (optional)", name: "date", widget: "string", required: false }
+                  - { label: "Date / venue in Polish (optional)", name: "date_pl", widget: "string", required: false }
+                  - { label: "Recording or event URL", name: "url", widget: "string" }
               - label: "Endorsements (shared EN/PL)"
                 name: "endorsements"
                 widget: "list"
@@ -72,8 +82,12 @@ collections:
                 summary: "{{fields.name}}"
                 fields:
                   - { label: "Name", name: "name", widget: "string" }
-                  - { label: "Affiliation", name: "affiliation", widget: "string", required: false }
+                  - { label: "Affiliation (English or original)", name: "affiliation", widget: "string", required: false }
+                  - { label: "Affiliation in Polish (optional)", name: "affiliation_pl", widget: "string", required: false }
                   - { label: "Original quotation (if authorised)", name: "quote", widget: "text", required: false }
+                  - { label: "English translation of a Polish quotation (optional)", name: "quote_en", widget: "text", required: false }
+                  - { label: "Source note (English, e.g. publisher’s review)", name: "source_note", widget: "string", required: false }
+                  - { label: "Source note (Polish, optional)", name: "source_note_pl", widget: "string", required: false }
                   - { label: "Summary (English, not a quotation)", name: "summary", widget: "text", required: false }
                   - { label: "Summary (Polish, optional)", name: "summary_pl", widget: "text", required: false }
                   - { label: "Source URL", name: "url", widget: "string", required: false }
@@ -200,6 +214,7 @@ collections:
               - { label: "Date", name: "date", widget: "string", required: false, hint: "e.g. 8 July 2026" }
               - { label: "Description", name: "description", widget: "text", required: false }
               - { label: "Event / media URL", name: "url", widget: "string", required: false }
+              - { label: "Thumbnail / video image (optional, shared EN/PL)", name: "thumbnail", widget: "image", required: false, hint: "Recommended: a compressed 16:9 JPEG or WebP, around 640 × 360 px. Leave empty for a compact text-only entry." }
               - { label: "Link button label", name: "link_label", widget: "string", required: false, hint: "e.g. WATCH, LISTEN, EVENT" }
 
   - label: "About"

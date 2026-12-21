@@ -83,6 +83,9 @@ function bookNotes(x,scope){
   const localized=(entry,key)=>String((pl&&entry[key+'_pl'])||entry[key]||'').trim();
   const endorsements=Array.isArray(x.endorsements)?x.endorsements.filter(e=>e&&String(e.name||'').trim()):[];
   const reviews=Array.isArray(x.reviews)?x.reviews.filter(r=>r&&String(r.reviewer||'').trim()&&localized(r,'citation')):[];
+  let presentations=Array.isArray(x.presentations)?x.presentations.filter(p=>p&&localized(p,'title')&&bookExternalURL(p.url)):[];
+  // Retain compatibility with a previously saved single recording field.
+  if(!presentations.length&&bookExternalURL(x.recording_url))presentations=[{title:'Book presentation',title_pl:'Prezentacja książki',url:x.recording_url}];
   let buttons='',panels='';
   function disclosure(key,label,items,render){
     if(!items.length)return;
@@ -91,16 +94,24 @@ function bookNotes(x,scope){
     panels+=`<div class="book-note-panel" id="${id}" hidden><ul>${items.map(render).join('')}</ul></div>`;
   }
   disclosure('endorsements',pl?'Rekomendacje':'Endorsements',endorsements,e=>{
-    const who=[e.name,e.affiliation].filter(Boolean).join(' · ');
+    const who=[e.name,localized(e,'affiliation')].filter(Boolean).join(' · ');
     const source=bookExternalURL(e.url);
-    const quote=String(e.quote||'').trim();
+    const original=String(e.quote||'').trim();
+    const translation=!pl&&original?String(e.quote_en||'').trim():'';
+    const quote=translation||original;
+    const sourceNote=localized(e,'source_note');
     const summary=localized(e,'summary');
-    return `<li><strong>${source?link(source,who):esc(who)}</strong>${quote?`<blockquote>${esc(quote)}</blockquote>`:summary?`<p><span class="book-note-label">${pl?'Streszczenie:':'Summary:'}</span> ${esc(summary)}</p>`:''}</li>`;
+    const note=[sourceNote,translation?'English translation from Polish.':''].filter(Boolean).join(' ');
+    return `<li><strong>${source?link(source,who):esc(who)}</strong>${quote?`<blockquote>${esc(quote)}</blockquote>`:summary?`<p><span class="book-note-label">${pl?'Streszczenie:':'Summary:'}</span> ${esc(summary)}</p>`:''}${note?`<div class="book-note-source">${esc(note)}</div>`:''}</li>`;
   });
   disclosure('reviews',pl?'Recenzje':'Reviews',reviews,r=>{
     const url=bookExternalURL(r.url);
     const doi=bookDOI(r.doi);
     return `<li><strong>${esc(r.reviewer)}</strong> — ${esc(localized(r,'citation'))}${url||doi?`<div class="publication-links">${url?link(url,pl?'Przeczytaj recenzję':'Read the review'):''}${doi?link(doi,'DOI'):''}</div>`:''}</li>`;
+  });
+  disclosure('presentations',pl?'Prezentacje':'Presentations',presentations,p=>{
+    const title=localized(p,'title'), date=localized(p,'date'), url=bookExternalURL(p.url);
+    return `<li><strong>${esc(title)}</strong>${date?`<div class="meta">${esc(date)}</div>`:''}<div class="publication-links">${link(url,pl?'Obejrzyj nagranie':'Watch the recording')}</div></li>`;
   });
   return {buttons,panels};
 }
@@ -130,9 +141,9 @@ async function booksPage(){
     const id=esc(x.id||'book-'+i);
     const thumb=x.cover?`<div>${optionalImg(x.cover,'compact-book-cover',x.title)}</div>`:'';
     const label=x.link_label||'Publisher';
-    const doi=bookDOI(x.doi), recording=bookExternalURL(x.recording_url);
+    const doi=bookDOI(x.doi);
     const notes=bookNotes(x,'books-'+x.id);
-    const bookLinks=[x.external_url?link(x.external_url,label):'',doi?link(doi,'DOI'):'',recording?link(recording,'Watch the recording'):'',notes.buttons].filter(Boolean).join('');
+    const bookLinks=[x.external_url?link(x.external_url,label):'',doi?link(doi,'DOI'):'',notes.buttons].filter(Boolean).join('');
     return `<article class="compact-book-item ${x.cover?'':'no-thumb'}" id="${id}">
       ${thumb}
       <div class="compact-book-copy">
@@ -249,7 +260,14 @@ async function talksPage(){
     return'Event';
   }
   function item(x){
-    return `<article class="compact-talk-item">
+    // Images are deliberately local optional CMS uploads; no remote YouTube embeds or automatic fetching.
+    const raw=String(x.thumbnail||'').trim();
+    const thumbnail=/^\/?assets\/uploads\/[^?#\\]+\.(?:jpe?g|png|webp|avif|gif)$/i.test(raw)&&!raw.split('/').includes('..')?'/'+raw.replace(/^\//,''):'';
+    const target=bookExternalURL(x.url);
+    const pl=document.documentElement.lang==='pl';
+    const image=thumbnail?`<img class="talk-thumbnail" src="${esc(thumbnail)}" alt="" width="320" height="180" loading="lazy" decoding="async">`:'';
+    const imageSlot=image?`<div class="talk-thumbnail-wrap">${target?`<a href="${esc(target)}" target="_blank" rel="noopener noreferrer" aria-label="${esc((pl?'Otwórz: ':'Open: ')+x.title)}">${image}</a>`:image}</div>`:'';
+    return `<article class="compact-talk-item${imageSlot?' has-thumbnail':''}">
       <div class="talk-year">${esc(x.date||'')}</div>
       <div class="compact-talk-copy">
         <div class="pub-title">${esc(x.title)}</div>
@@ -257,6 +275,7 @@ async function talksPage(){
         ${x.description?`<p>${esc(x.description)}</p>`:''}
         ${x.url?`<div class="publication-links">${link(x.url,guessLabel(x))}</div>`:''}
       </div>
+      ${imageSlot}
     </article>`;
   }
   function draw(key='all',q=''){

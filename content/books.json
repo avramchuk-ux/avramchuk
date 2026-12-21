@@ -18,46 +18,39 @@
       "doi": "10.7765/9781526190000",
       "endorsements": [
         {
-          "name": "Michael David-Fox",
-          "affiliation": "Institute for Human Sciences, Vienna",
-          "summary": "Highlights the economic dimensions of American internationalism and the comparison with Soviet cultural diplomacy.",
-          "summary_pl": "Zwraca uwagę na gospodarcze aspekty amerykańskiego internacjonalizmu oraz porównanie z sowiecką dyplomacją kulturalną.",
-          "url": "https://www.degruyterbrill.com/document/doi/10.7765/9781526190000/html"
-        },
-        {
           "name": "Norman M. Naimark",
           "affiliation": "Stanford University",
-          "summary": "Emphasises the multi-archival research and the tensions between the aims and realities of Cold War cultural exchange.",
-          "summary_pl": "Podkreśla szeroką podstawę archiwalną oraz napięcia między celami a realiami wymiany kulturalnej w okresie zimnej wojny.",
-          "url": "https://www.degruyterbrill.com/document/doi/10.7765/9781526190000/html"
+          "quote": "Oleksandr Avramchuk’s history of the Fulbright Program in Poland, 1945-2025, provides us with detailed, multi-archival, and multi-national perspectives on the cultural diplomacy of the Fulbright program. […] This is a fine book on Cold War cultural relations that deserves a wide readership."
+        },
+        {
+          "name": "Daniel Fried",
+          "affiliation": "Former US Ambassador to Poland",
+          "quote": "These exchanges helped keep a spark of freedom alive in Poland through repression, reform, retrenchment, Solidarity’s rise, Martial Law, and the success of democracy in Poland. […] I knew many of the Poles and Americans mentioned in the book and am glad that their story has found such a diligent and insightful advocate […]"
+        },
+        {
+          "name": "Michael David-Fox",
+          "affiliation": "Institute for Human Sciences, Vienna",
+          "quote": "This significant study explores the striking resonance of U.S. “liberal internationalism” in post-WWII Poland, including its little-known economic dimensions."
         },
         {
           "name": "Anna Mazurkiewicz",
-          "affiliation": "University of Gdańsk",
-          "summary": "Welcomes the pioneering study of educational diplomacy within the history of US–Polish relations.",
-          "summary_pl": "Docenia pionierskie ujęcie dyplomacji edukacyjnej w kontekście historii stosunków polsko-amerykańskich.",
-          "url": "https://www.degruyterbrill.com/document/doi/10.7765/9781526190000/html"
+          "affiliation": "University of Gdańsk, Poland",
+          "quote": "Grounded in meticulous research, this is a sound historical study of American public diplomacy and soft power at work. A must-read for Americanists, scholars of US–Polish relations, and anyone interested in cultural diplomacy during and after the Cold War."
         },
         {
           "name": "Patrice M. Dabrowski",
-          "affiliation": "Harvard Ukrainian Research Institute",
-          "summary": "Underlines the role of educational exchange in easing Cold War tensions and shaping Poland’s democratic transition.",
-          "summary_pl": "Akcentuje rolę wymiany akademickiej w łagodzeniu napięć zimnowojennych i kształtowaniu polskiej transformacji demokratycznej.",
-          "url": "https://www.degruyterbrill.com/document/doi/10.7765/9781526190000/html"
+          "affiliation": "Editor of H-Poland, Harvard Ukrainian Research Institute",
+          "quote": "Copiously researched and richly contextualized, this account of (what one hopes will be only) the initial six decades of the Fulbright Program in Poland demonstrates the value such educational exchanges had in easing the East-West tensions of the Cold War."
         },
         {
           "name": "Nicholas J. Cull",
-          "affiliation": "University of Southern California",
-          "summary": "Stresses the lasting value of interpersonal exchange and the work of individual cultural diplomats.",
-          "summary_pl": "Podkreśla trwałe znaczenie kontaktów międzyludzkich oraz działalności poszczególnych uczestników dyplomacji kulturalnej.",
-          "url": "https://www.degruyterbrill.com/document/doi/10.7765/9781526190000/html"
+          "affiliation": "Annenberg School for Communication and Journalism, University of Southern California",
+          "quote": "In his welcome history of the Fulbright program in Poland, Oleksandr Avramchuk clearly shows the enduring value of people to people exchange in foreign relations. […] This is a valuable testament to all that was achieved and an implicit blueprint for future rebuilding."
         },
         {
           "name": "Mark Kramer",
           "affiliation": "Harvard University",
-          "summary": "Praises the account of US–Polish scholarly ties during and after the Cold War, drawing on his own Fulbright experience.",
-          "summary_pl": "Docenia opis polsko-amerykańskich więzi naukowych podczas zimnej wojny i po niej, odwołując się do własnego doświadczenia stypendysty Fulbrighta.",
-          "url": "https://www.degruyterbrill.com/document/doi/10.7765/9781526190000/html"
+          "quote": "Having been a Fulbright Scholar myself in Poland in 1994, I am delighted to see that all aspects of the program there have been so vividly brought to life in this first-rate book."
         }
       ]
     },
@@ -106,6 +99,26 @@
           "url": "https://ejournals.eu/czasopismo/kwartalnik-historii-nauki-i-techniki/artykul/oleksandr-avramchuk-rzeczpospolita-uczonych-powstanie-studiow-ukrainskich-i-polsko-ukrainski-dialog-historykow-w-stanach-zjednoczonych-1939-1991-studium-europy-wschodniej-uw-warszawa-2024-bibliotheca-europae-orientalis-t-81-studia-24-ss-556",
           "doi": "10.4467/0023589XKHNT.26.032.24584"
         }
+      ],
+      "endorsements": [
+        {
+          "name": "Aleksandra Hnatiuk",
+          "affiliation": "Professor Emerita, Centre for East European Studies, University of Warsaw",
+          "affiliation_pl": "Prof. em. Studium Europy Wschodniej, Uniwersytet Warszawski",
+          "quote": "Za wielkie osiągnięcie Autora uważam prześledzenie związków na poziomie ideowym i personalnym środowiska ukraińskiej emigracji z Jerzym Giedroyciem, a teza o roli Harvard Ukrainian Research Institute jako swoistego ukraińskiego odpowiednika Instytutu Literackiego z całą pewnością będzie dla czytelnika polskiego odkrywcza i odświeżająca.",
+          "quote_en": "I consider the author’s tracing of the intellectual and personal connections between Ukrainian émigré circles and Jerzy Giedroyc a major achievement, and the argument that the Harvard Ukrainian Research Institute played a role akin to that of a Ukrainian counterpart to the Literary Institute will surely strike Polish readers as both revelatory and refreshing.",
+          "source_note": "From the publisher’s review, quoted on the back cover.",
+          "source_note_pl": "Z recenzji wydawniczej przytoczonej na okładce książki."
+        },
+        {
+          "name": "Rafał Stobiecki",
+          "affiliation": "University of Łódź",
+          "affiliation_pl": "Uniwersytet Łódzki",
+          "quote": "Jest to praca lokująca się na pograniczu historii historiografii, historii idei i historii intelektualnej. […] To także książka o ludziach – emigracyjnych historykach, inicjatorach i promotorach historiograficznego dialogu, dziś często zapomnianych, nieobecnych lub słabo obecnych w swoich narodowych historiografiach.",
+          "quote_en": "This is a work at the intersection of the history of historiography, the history of ideas, and intellectual history. […] It is also a book about people – émigré historians, initiators and promoters of historiographical dialogue, often forgotten today, absent or barely present in their national historiographies.",
+          "source_note": "From the publisher’s review, quoted on the back cover.",
+          "source_note_pl": "Z recenzji wydawniczej przytoczonej na okładce książki."
+        }
       ]
     },
     {
@@ -122,7 +135,24 @@
       "description": "An edited volume of the correspondence between Michał Łesiów, a Polish linguist and scholar of Ukrainian language and culture, and Roman Szporluk, a leading historian of modern Eastern Europe and Ukraine, covering the years 1955–2016. Their exchange offers a rare record of Polish-Ukrainian intellectual relations across the Cold War, emigration, the collapse of communism, and the emergence of independent Ukraine.",
       "year": "2026",
       "category": "Edited volumes & source editions",
-      "recording_url": "https://www.youtube.com/watch?v=f08UfLX646c"
+      "presentations": [
+        {
+          "title": "Book presentation at the Ukrainian House in Warsaw",
+          "title_pl": "Prezentacja książki w Ukraińskim Domu w Warszawie",
+          "date": "20 November 2026",
+          "date_pl": "20 listopada 2026",
+          "url": "https://www.youtube.com/watch?v=f08UfLX646c"
+        }
+      ],
+      "endorsements": [
+        {
+          "name": "Jan Pomorski",
+          "quote": "Doceniam także erudycyjny i świetnie napisany przez nich Wstęp, znakomicie wprowadzający w kontekst historyczny i objaśniający ważne momenty w życiu i w karierach naukowych obydwu Profesorów. […] Jestem przekonany, że wydanie tej korespondencji będzie sukcesem Instytutu Europy Środkowej, docenionym międzynarodowo.",
+          "quote_en": "I also appreciate their erudite and excellently written introduction, which admirably sets the historical context and elucidates important moments in the lives and academic careers of both professors. […] I am convinced that the publication of this correspondence will be an internationally acclaimed success for the Institute of Central Europe.",
+          "source_note": "From the publisher’s review, 15 May 2026.",
+          "source_note_pl": "Z recenzji wydawniczej, 15 maja 2026 r."
+        }
+      ]
     },
     {
       "publication_note": "Under contract · publication planned for 2027",
