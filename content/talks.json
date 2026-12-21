@@ -17,16 +17,18 @@
       "date": "20 November 2026",
       "description": "Book presentation with co-editor Ola Hnatiuk, moderated by Oleksandra Iwaniuk. Discussion in Polish of the correspondence and Polish–Ukrainian intellectual relations.",
       "url": "https://www.youtube.com/watch?v=f08UfLX646c",
-      "link_label": "Watch the recording"
+      "link_label": "Watch the recording",
+      "thumbnail": "/assets/uploads/знімок-екрана-2026-12-21-о-09.40.47.png"
     },
     {
       "type": "Public lectures & conversations",
       "title": "Conversation with Łukasz Niesiołowski-Spanò",
       "venue": "Faculty of History, University of Warsaw · YouTube",
-      "date": "",
+      "date": "12 October 2026",
       "description": "",
       "url": "https://www.youtube.com/watch?v=O4iEk0kAKho",
-      "link_label": "Watch the recording"
+      "link_label": "Watch the recording",
+      "thumbnail": "/assets/uploads/знімок-екрана-2026-12-21-о-09.38.51.png"
     },
     {
       "type": "Academic talks & conference papers",
@@ -116,7 +118,8 @@
       "date": "29 May 2026",
       "description": "Conversation with Jan Malicki (in Polish).",
       "url": "https://www.youtube.com/watch?v=3EJ57soc6qk",
-      "link_label": "Watch the recording"
+      "link_label": "Watch the recording",
+      "thumbnail": "/assets/uploads/знімок-екрана-2026-12-21-о-09.43.16.png"
     },
     {
       "type": "Academic talks & conference papers",
@@ -124,8 +127,9 @@
       "venue": "Conversations on Kultura: Historical Politics – An Instrument or an Obligation?, University of Łódź (panel discussion)",
       "date": "12 May 2026",
       "description": "",
-      "url": "",
-      "link_label": ""
+      "url": "https://www.youtube.com/watch?v=gpTB58dkp4E&t",
+      "link_label": "",
+      "thumbnail": "/assets/uploads/знімок-екрана-2026-12-21-о-09.44.50.png"
     },
     {
       "type": "Academic talks & conference papers",
