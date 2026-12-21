@@ -63,6 +63,31 @@ collections:
               - { label: "Publisher / project URL", name: "external_url", widget: "string", required: false }
               - { label: "Button label", name: "link_label", widget: "string", required: false, hint: "e.g. MANCHESTER, WUW, PROJECT" }
               - { label: "Description", name: "description", widget: "text" }
+              - { label: "DOI", name: "doi", widget: "string", required: false, hint: "e.g. 10.7765/9781526190000" }
+              - { label: "Book presentation recording URL", name: "recording_url", widget: "string", required: false }
+              - label: "Endorsements (shared EN/PL)"
+                name: "endorsements"
+                widget: "list"
+                required: false
+                summary: "{{fields.name}}"
+                fields:
+                  - { label: "Name", name: "name", widget: "string" }
+                  - { label: "Affiliation", name: "affiliation", widget: "string", required: false }
+                  - { label: "Original quotation (if authorised)", name: "quote", widget: "text", required: false }
+                  - { label: "Summary (English, not a quotation)", name: "summary", widget: "text", required: false }
+                  - { label: "Summary (Polish, optional)", name: "summary_pl", widget: "text", required: false }
+                  - { label: "Source URL", name: "url", widget: "string", required: false }
+              - label: "Reviews of this book (shared EN/PL)"
+                name: "reviews"
+                widget: "list"
+                required: false
+                summary: "{{fields.reviewer}} — {{fields.citation}}"
+                fields:
+                  - { label: "Reviewer", name: "reviewer", widget: "string" }
+                  - { label: "Bibliographic citation", name: "citation", widget: "text" }
+                  - { label: "Bibliographic citation in Polish (optional)", name: "citation_pl", widget: "text", required: false }
+                  - { label: "Review URL", name: "url", widget: "string", required: false }
+                  - { label: "DOI", name: "doi", widget: "string", required: false }
               - label: "Additional details, awards and distinctions"
                 name: "highlights"
                 widget: "list"
@@ -109,6 +134,7 @@ collections:
               - { label: "Title", name: "title", widget: "string" }
               - { label: "Year", name: "year", widget: "string", required: false }
               - { label: "Citation / journal / publisher", name: "meta", widget: "text", required: false }
+              - { label: "Book ID (for shared endorsements and reviews)", name: "book_id", widget: "string", required: false, hint: "For books only: copy the ID from Books. Endorsements and reviews are maintained once in Books." }
               - { label: "Small cover / journal image", name: "image", widget: "image", required: false }
               - label: "Tags"
                 name: "tags"
@@ -383,6 +409,7 @@ collections:
               - { label: "Tytuł po polsku", name: "title", widget: "string", required: false }
               - { label: "Miejsce / medium", name: "venue", widget: "string", required: false }
               - { label: "Opis", name: "description", widget: "text", required: false }
+              - { label: "Data po polsku (opcjonalna)", name: "date", widget: "string", required: false }
 
   - label: "Polski — CV"
     name: "pl-cv"

@@ -64,6 +64,57 @@ async function home(site,datasets,root=document){
   setText('#pub-heading',site.publications_heading);setText('#pub-intro',site.publications_intro);const fp=pubs?.items?.filter(x=>x.featured).slice(0,5);if(fp)$('#home-pubs').innerHTML=fp.map(x=>`<li class="pub-item"><div class="pub-title">${esc(x.title)}</div><div class="meta">${esc(x.meta||x.year||'')}</div></li>`).join('');if(site.theme_tags)$('#theme-tags').textContent=site.theme_tags.join(' · ')
 }
 
+// Optional shared book metadata. Only populated entries are displayed.
+function bookExternalURL(raw){
+  const value=String(raw||'').trim();
+  if(!/^https?:\/\//i.test(value))return '';
+  try{const u=new URL(value);return u.hostname&&!u.username&&!u.password?u.href:'';}catch{return '';}
+}
+function bookDOI(raw){
+  const value=String(raw||'').trim();
+  const doi=value.replace(/^https?:\/\/(?:dx\.)?doi\.org\//i,'');
+  return /^10\.\d{4,9}\/\S+$/.test(doi)?bookExternalURL('https://doi.org/'+doi):'';
+}
+// Shared book metadata (one CMS record, reused on Books and Publications).
+// Buttons stay in the existing action row when their in-page panels are opened.
+function bookNotes(x,scope){
+  if(!x)return {buttons:'',panels:''};
+  const pl=document.documentElement.lang==='pl';
+  const localized=(entry,key)=>String((pl&&entry[key+'_pl'])||entry[key]||'').trim();
+  const endorsements=Array.isArray(x.endorsements)?x.endorsements.filter(e=>e&&String(e.name||'').trim()):[];
+  const reviews=Array.isArray(x.reviews)?x.reviews.filter(r=>r&&String(r.reviewer||'').trim()&&localized(r,'citation')):[];
+  let buttons='',panels='';
+  function disclosure(key,label,items,render){
+    if(!items.length)return;
+    const id=esc('book-note-'+scope+'-'+key);
+    buttons+=`<button type="button" class="book-note-toggle" aria-controls="${id}" aria-expanded="false">${esc(label)} (${items.length})</button>`;
+    panels+=`<div class="book-note-panel" id="${id}" hidden><ul>${items.map(render).join('')}</ul></div>`;
+  }
+  disclosure('endorsements',pl?'Rekomendacje':'Endorsements',endorsements,e=>{
+    const who=[e.name,e.affiliation].filter(Boolean).join(' · ');
+    const source=bookExternalURL(e.url);
+    const quote=String(e.quote||'').trim();
+    const summary=localized(e,'summary');
+    return `<li><strong>${source?link(source,who):esc(who)}</strong>${quote?`<blockquote>${esc(quote)}</blockquote>`:summary?`<p><span class="book-note-label">${pl?'Streszczenie:':'Summary:'}</span> ${esc(summary)}</p>`:''}</li>`;
+  });
+  disclosure('reviews',pl?'Recenzje':'Reviews',reviews,r=>{
+    const url=bookExternalURL(r.url);
+    const doi=bookDOI(r.doi);
+    return `<li><strong>${esc(r.reviewer)}</strong> — ${esc(localized(r,'citation'))}${url||doi?`<div class="publication-links">${url?link(url,pl?'Przeczytaj recenzję':'Read the review'):''}${doi?link(doi,'DOI'):''}</div>`:''}</li>`;
+  });
+  return {buttons,panels};
+}
+function toggleBookNote(event){
+  const button=event.target.closest?.('button.book-note-toggle');
+  if(!button)return;
+  const panel=document.getElementById(button.getAttribute('aria-controls'));
+  if(!panel)return;
+  const expanded=button.getAttribute('aria-expanded')==='true';
+  button.setAttribute('aria-expanded',String(!expanded));
+  panel.hidden=expanded;
+}
+if(typeof window!=='undefined')window.AvramchukBookNotes=bookNotes;
+
 async function booksPage(){
   const d=await load('books');
   setText('#page-intro',d.page_intro);
@@ -79,6 +130,9 @@ async function booksPage(){
     const id=esc(x.id||'book-'+i);
     const thumb=x.cover?`<div>${optionalImg(x.cover,'compact-book-cover',x.title)}</div>`:'';
     const label=x.link_label||'Publisher';
+    const doi=bookDOI(x.doi), recording=bookExternalURL(x.recording_url);
+    const notes=bookNotes(x,'books-'+x.id);
+    const bookLinks=[x.external_url?link(x.external_url,label):'',doi?link(doi,'DOI'):'',recording?link(recording,'Watch the recording'):'',notes.buttons].filter(Boolean).join('');
     return `<article class="compact-book-item ${x.cover?'':'no-thumb'}" id="${id}">
       ${thumb}
       <div class="compact-book-copy">
@@ -87,7 +141,8 @@ async function booksPage(){
         ${x.subtitle?`<h3><em>${esc(x.subtitle)}</em></h3>`:''}
         <div class="meta">${esc([x.publisher,x.publication_note||x.year].filter(Boolean).join(' · '))}</div>
         ${paras(x.description)}
-        ${x.external_url?`<div class="publication-links">${link(x.external_url,label)}</div>`:''}
+        ${bookLinks?`<div class="publication-links">${bookLinks}</div>`:''}
+        ${notes.panels}
       </div>
     </article>`;
   }
@@ -111,7 +166,9 @@ async function booksPage(){
 async function researchPage(){const d=await load('research');setText('#page-intro',d.page_intro);$('#research-list').innerHTML=d.items.map((x,i)=>`<section id="${esc(x.id||'project-'+i)}"><div class="container"><div class="smallcaps">${esc(x.number||String(i+1).padStart(2,'0'))}</div><h2>${esc(x.title)}</h2><div class="prose">${paras(x.body)}${x.related?`<p><strong>Related:</strong> ${esc(x.related)}</p>`:''}</div></div></section>`).join('')}
 
 async function pubsPage(){
-  const d=await load('publications');
+  const [d,books]=await Promise.all([load('publications'),load('books').catch(()=>({items:[]}))]);
+  const bookIndex=new Map((books.items||[]).map(b=>[b.id,b]));
+  const bookByURL=new Map((books.items||[]).filter(b=>b.external_url).map(b=>[b.external_url,b]));
   setText('#page-intro',d.page_intro);
   const toolbar=$('#pub-toolbar'), box=$('#pub-groups'), sidebar=$('#pub-sidebar');
   const definitions=[
@@ -126,12 +183,14 @@ async function pubsPage(){
   extraTypes.forEach((t,i)=>groups.push({key:`extra-${i}`,label:t,types:[t]}));
   toolbar.innerHTML=`<input id="pub-search" type="search" placeholder="Type to filter" aria-label="Search publications">`;
   sidebar.innerHTML=`<button class="pub-side-btn active" data-group="all">All publications</button>${groups.map(g=>`<button class="pub-side-btn" data-group="${esc(g.key)}">${esc(g.label)}</button>`).join('')}`;
-  function renderItem(x){
+  function renderItem(x,i){
+    const book=bookIndex.get(x.book_id)||bookByURL.get(x.url);
+    const notes=bookNotes(book,'publication-'+d.items.indexOf(x));
     const thumb=x.image?optionalImg(x.image,'pub-thumb',x.title):'';
     const ext=x.url?link(x.url,x.link_label||'Link'):'';
     const pdf=x.pdf?link(x.pdf,'PDF'):'';
     const doi=x.doi?link(x.doi.startsWith('http')?x.doi:`https://doi.org/${x.doi}`,'DOI'):'';
-    return `<article class="compact-pub-item ${x.image?'':'no-thumb'}">${thumb?`<div>${thumb}</div>`:''}<div class="compact-pub-copy"><div class="pub-title">${esc(x.title)}</div><div class="meta">${esc(x.meta||x.year||'')}</div>${(ext||pdf||doi||x.bibtex)?`<div class="publication-links">${bibBlock(x.bibtex)}${doi}${pdf}${ext}</div>`:''}</div></article>`;
+    return `<article class="compact-pub-item ${x.image?'':'no-thumb'}">${thumb?`<div>${thumb}</div>`:''}<div class="compact-pub-copy"><div class="pub-title">${esc(x.title)}</div><div class="meta">${esc(x.meta||x.year||'')}</div>${(ext||pdf||doi||x.bibtex||notes.buttons)?`<div class="publication-links">${bibBlock(x.bibtex)}${doi}${pdf}${ext}${notes.buttons}</div>`:''}${notes.panels}</div></article>`;
   }
   function draw(groupKey='all',q=''){
     const ql=q.toLowerCase();
@@ -224,6 +283,7 @@ async function cvPage(){const d=await load('cv');setText('#page-intro',d.page_in
 if(typeof module!=='undefined'&&module.exports){module.exports={home,esc,headerFooter,footer};}
 else {
 document.addEventListener('DOMContentLoaded',render);
+document.addEventListener('click',toggleBookNote);
 
 
 /* SITE-WIDE SEARCH — additive feature (October 2026). Keep existing code above. */

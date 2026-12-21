@@ -2,6 +2,14 @@
   "page_intro": "Research updates, publications, forthcoming events and reviews.",
   "items": [
     {
+      "date": "2026-12-17",
+      "category": "Review",
+      "title": "Leszek Zasztowt reviews Rzeczpospolita uczonych",
+      "description": "A review of my monograph on the rise of Ukrainian studies and Polish–Ukrainian scholarly dialogue in the United States has appeared in Kwartalnik Historii Nauki i Techniki, vol. 71, no. 4 (2026), pp. 149–151.",
+      "url": "https://doi.org/10.4467/0023589XKHNT.26.032.24584",
+      "link_label": "Read the review"
+    },
+    {
       "date": "2026-12-13",
       "category": "Media appearance",
       "title": "Martial law in Poland and the international history of the Cold War",
@@ -16,6 +24,14 @@
       "description": "My book Rzeczpospolita uczonych was nominated for the 26th Wacław Felczak and Henryk Wereszycki Prize. I received the nomination diploma at the award ceremony in Kraków on 11 December. A total of 27 books were submitted for this edition of the prize.",
       "url": "https://mck.krakow.pl/en/wreczenie-nagrod-im-waclawa-felczaka-i-henryka-wereszyckiego-za-najlepsza-polskojezyczna-ksiazke-o-historii-europy-srodkowej/",
       "link_label": "Read more"
+    },
+    {
+      "date": "2026-11-24",
+      "category": "Event",
+      "title": "Recording: presentation of Paradoks istnienia",
+      "description": "The recording of the 20 November book presentation at the Ukrainian House in Warsaw is now available. Ola Hnatiuk and I discussed the edition of the correspondence of Michał Łesiów and Roman Szporluk with Oleksandra Iwaniuk.",
+      "url": "https://www.youtube.com/watch?v=f08UfLX646c",
+      "link_label": "Watch the recording"
     },
     {
       "date": "2026-11-17",

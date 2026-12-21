@@ -52,6 +52,7 @@
     'Edited volume in progress':'Tom zbiorowy w przygotowaniu',
     'Source edition in preparation':'Edycja źródłowa w przygotowaniu',
     'Read more':'Czytaj więcej', 'Watch / read':'Obejrzyj / przeczytaj',
+    'Watch the recording':'Obejrzyj nagranie','Read the review':'Przeczytaj recenzję',
     'Listen':'Słuchaj', 'Read':'Czytaj','Event':'Wydarzenie',
     'New publication':'Nowa publikacja','Review':'Recenzja',
     'Research update':'Wiadomość o badaniach','Media appearance':'W mediach',

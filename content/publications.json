@@ -18,7 +18,8 @@
       "type": "Books & editions",
       "image": "/assets/uploads/9781526189998.jpg",
       "year": "2026",
-      "doi": ""
+      "doi": "10.7765/9781526190000",
+      "book_id": "fulbright"
     },
     {
       "meta": "Warsaw: Wydawnictwo Naukowe PWN, 2024.",
@@ -37,12 +38,7 @@
       "image": "/assets/uploads/2168072-budujac-republike-ducha-oleksandr-avramchuk-1.webp",
       "year": "2024",
       "doi": "",
-      "highlights": [
-        {
-          "url": "https://kh-ihpan.edu.pl/images/KH2025-2/Recenzje/0606_Rec_Kozlowski.pdf",
-          "text": "Tomasz Kozłowski, review in Kwartalnik Historyczny 132, no. 2 (2025), pp. 414–418"
-        }
-      ]
+      "book_id": "budujac-republike-ducha"
     },
     {
       "meta": "Warsaw: Studium Europy Wschodniej Uniwersytetu Warszawskiego, 2024.",
@@ -72,7 +68,8 @@
           "text": "2026 – Nomination for the Wacław Felczak and Henryk Wereszycki Prize (26th edition).",
           "url": ""
         }
-      ]
+      ],
+      "book_id": "rzeczpospolita-uczonych"
     },
     {
       "meta": "Edited by Oleksandr Avramchuk and Ola Hnatiuk. Lublin: Institute of Central Europe, 2026.",
@@ -90,7 +87,14 @@
       "type": "Books & editions",
       "image": "/assets/uploads/m43-paradoks-istnienia-600.jpg",
       "year": "2026",
-      "doi": ""
+      "doi": "",
+      "highlights": [
+        {
+          "text": "Book presentation · Ukrainian House, Warsaw (20 November 2026) — recording",
+          "url": "https://www.youtube.com/watch?v=f08UfLX646c"
+        }
+      ],
+      "book_id": "paradoks-istnienia"
     },
     {
       "meta": "Nowy Prometeusz 21 (2026), pp. 33–56. In Polish. [“Fraternizing with the Enemy”: Notes from Zbigniew Brzezinski’s Visit to Poland in 1958.]",
@@ -316,7 +320,8 @@
       "type": "Work in progress",
       "image": "",
       "year": "2027",
-      "doi": ""
+      "doi": "",
+      "book_id": "silencing-the-periphery"
     }
   ]
 }

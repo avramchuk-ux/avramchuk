@@ -274,3 +274,19 @@ body[data-page="books"] main>section{padding:3rem 0 5rem}
 .talks-main .toolbar{margin-bottom:1.2rem}
 .talks-main .toolbar input{width:100%;flex-basis:100%;background:var(--white);border:1px solid var(--ink);border-radius:6px;padding:.72rem .85rem;font-size:1rem}
 @media(max-width:850px){.books-layout{grid-template-columns:1fr;gap:1.2rem}.books-layout .pub-sidebar{position:static;flex-direction:row;overflow-x:auto;gap:1rem;padding-bottom:.25rem}}
+
+/* Compact optional notes: same scale as the existing DOI/PDF links. */
+.publication-links > .book-note-toggle{display:inline-flex;align-items:center;gap:.22rem;border:1px solid var(--ink);border-radius:2px;padding:.13rem .48rem;font:500 .64rem/1.45 var(--sans);text-transform:uppercase;color:var(--ink);background:transparent;cursor:pointer}
+.publication-links > .book-note-toggle::after{content:"";width:.32rem;height:.32rem;border:solid currentColor;border-width:0 1px 1px 0;transform:rotate(45deg);margin:0 0 .1rem .05rem}
+.publication-links > .book-note-toggle[aria-expanded="true"]::after{transform:rotate(225deg);margin:.1rem 0 0 .05rem}
+.publication-links > .book-note-toggle:hover,.publication-links > .book-note-toggle[aria-expanded="true"]{background:var(--ink);color:var(--paper)}
+.publication-links > .book-note-toggle:focus-visible{outline:2px solid var(--wine);outline-offset:2px}
+.book-note-panel[hidden]{display:none!important}
+.book-note-panel{margin:.65rem 0 0;padding:.6rem 0 0 .75rem;border-left:2px solid var(--line);font-size:.88rem;line-height:1.55;overflow-wrap:anywhere;min-width:0}
+.book-note-panel ul{list-style:none;padding:0;margin:0}
+.book-note-panel li{margin:0 0 .65rem}
+.book-note-panel li:last-child{margin-bottom:0}
+.book-note-panel li p,.book-note-panel blockquote{margin:.2rem 0 0;font-size:.88rem;line-height:1.55}
+.book-note-panel blockquote{padding-left:.6rem;border-left:1px solid var(--line)}
+.book-note-label{color:var(--muted)}
+.book-note-panel .publication-links{margin-top:.3rem}

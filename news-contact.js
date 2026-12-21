@@ -388,12 +388,17 @@
       if(notes.childElementCount)copy.appendChild(notes);
     }
     const url=safeUrl(book.external_url);
-    if(url){
+    const notes=window.AvramchukBookNotes?.(book,'public-history-'+book.id)||{buttons:'',panels:''};
+    if(url||notes.buttons){
       const row=node('div','publication-links');
-      const a=node('a','',book.link_label||'Publisher');
-      a.href=url;a.target='_blank';a.rel='noopener noreferrer';row.appendChild(a);
+      if(url){
+        const a=node('a','',book.link_label||'Publisher');
+        a.href=url;a.target='_blank';a.rel='noopener noreferrer';row.appendChild(a);
+      }
+      if(notes.buttons)row.insertAdjacentHTML('beforeend',notes.buttons);
       copy.appendChild(row);
     }
+    if(notes.panels)copy.insertAdjacentHTML('beforeend',notes.panels);
     card.appendChild(copy);
     return card;
   }
