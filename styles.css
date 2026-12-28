@@ -300,3 +300,9 @@ body[data-page="books"] main>section{padding:3rem 0 5rem}
 .book-note-source{margin-top:.22rem;font-size:.74rem;line-height:1.45;color:var(--muted)}
 @media(max-width:700px){.compact-talk-item.has-thumbnail{grid-template-columns:90px minmax(0,1fr) 120px}}
 @media(max-width:520px){.compact-talk-item.has-thumbnail{grid-template-columns:1fr;gap:.45rem}.talk-thumbnail-wrap{width:min(180px,100%)}}
+
+/* Homepage disclosures reuse book-note styles, with full-width text on mobile. */
+.home-feature-book{row-gap:0}
+.home-feature-book > .book-note-panel{grid-column:2;max-width:760px}
+.home-feature-book.no-thumb > .book-note-panel{grid-column:1}
+@media(max-width:520px){.home-feature-book > .book-note-panel{grid-column:1/-1}}

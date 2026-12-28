@@ -25,7 +25,7 @@ async function renderHome(html,data,lang){
     const slot=fields.get(id);
     return {set textContent(v){slot.value=esc(v);},set innerHTML(v){slot.value=v;}};
   }};
-  await home(data.site,[data.books,data.research,data.publications],mock);
+  await home(data.site,[data.books,data.research,data.publications],mock,lang);
   for(const [id,slot] of fields){
     if(slot.value===undefined)continue;
     // These are empty or plain-text slots in the original homepage templates.

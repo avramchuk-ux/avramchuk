@@ -2,6 +2,14 @@
   "page_intro": "Research updates, publications, forthcoming events and reviews.",
   "items": [
     {
+      "date": "2026-12-22",
+      "category": "New publication",
+      "title": "European Security Architecture: The History of a Concept",
+      "description": "In an essay for the Mieroszewski Centre, I trace the changing meanings of European security architecture from the Cold War to the present and examine the historical roots of competing visions of Europe’s political order.",
+      "url": "https://mieroszewski.pl/blog/europejska-architektura-bezpieczenstwa",
+      "link_label": "Read the essay"
+    },
+    {
       "date": "2026-12-17",
       "category": "Review",
       "title": "Leszek Zasztowt reviews Rzeczpospolita uczonych",

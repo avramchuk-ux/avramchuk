@@ -49,7 +49,7 @@ async function render(){
     if(page==='teaching')await teachingPage();if(page==='talks')await talksPage();if(page==='about')await aboutPage();if(page==='cv')await cvPage();
   }catch(e){console.error('Page content unavailable:',page,e);/* Do not erase existing HTML. */}
 }
-async function home(site,datasets,root=document){
+async function home(site,datasets,root=document,lang){
   const $=s=>root.querySelector(s);
   const setText=(sel,value)=>{const el=$(sel);if(el&&value)el.textContent=value;};
   const [books,research,pubs]=datasets||await Promise.all(['books','research','publications'].map(name=>load(name).catch(e=>{console.warn('Home section unavailable:',name,e);return null;})));
@@ -57,7 +57,8 @@ async function home(site,datasets,root=document){
   const fb=books?.items?.find(x=>x.featured)||books?.items?.[0];
   if(fb){
     const shortDesc=String(fb.description||'').split(/\n\s*\n/).filter(Boolean)[0]||'';
-    $('#feature-book').innerHTML=`<div class="home-feature-book ${fb.cover?'':'no-thumb'}">${fb.cover?`<div>${optionalImg(fb.cover,'home-feature-cover',fb.title)}</div>`:''}<div class="home-feature-copy"><div class="compact-status">${esc(fb.status||'Book')}</div><h2>${esc(fb.title)}</h2>${fb.subtitle?`<h3><em>${esc(fb.subtitle)}</em></h3>`:''}<div class="meta">${esc([fb.publisher,fb.publication_note||fb.year].filter(Boolean).join(' · '))}</div>${shortDesc?`<p>${esc(shortDesc)}</p>`:''}<div class="publication-links"><a href="books.html#${esc(fb.id)}">About</a>${fb.external_url?link(fb.external_url,fb.link_label||'Publisher'):''}</div></div></div>`;
+    const notes=bookNotes(fb,'home-'+fb.id,lang);
+    $('#feature-book').innerHTML=`<div class="home-feature-book ${fb.cover?'':'no-thumb'}">${fb.cover?`<div>${optionalImg(fb.cover,'home-feature-cover',fb.title)}</div>`:''}<div class="home-feature-copy"><div class="compact-status">${esc(fb.status||'Book')}</div><h2>${esc(fb.title)}</h2>${fb.subtitle?`<h3><em>${esc(fb.subtitle)}</em></h3>`:''}<div class="meta">${esc([fb.publisher,fb.publication_note||fb.year].filter(Boolean).join(' · '))}</div>${shortDesc?`<p>${esc(shortDesc)}</p>`:''}<div class="publication-links"><a href="books.html#${esc(fb.id)}">About</a>${fb.external_url?link(fb.external_url,fb.link_label||'Publisher'):''}${notes.buttons}</div></div>${notes.panels}</div>`;
   }
   setText('#research-heading',site.home_research_heading);setText('#research-intro',site.home_research_intro);
   if(Array.isArray(research?.items))$('#research-grid').innerHTML=research.items.slice(0,4).map(x=>`<article class="research-compact-item"><div class="research-compact-number">${esc(x.number)}</div><div><h3>${esc(x.title)}</h3><p>${esc(x.summary)}</p><a href="research.html#${esc(x.id)}">Read more →</a></div></article>`).join('');
@@ -75,11 +76,11 @@ function bookDOI(raw){
   const doi=value.replace(/^https?:\/\/(?:dx\.)?doi\.org\//i,'');
   return /^10\.\d{4,9}\/\S+$/.test(doi)?bookExternalURL('https://doi.org/'+doi):'';
 }
-// Shared book metadata (one CMS record, reused on Books and Publications).
+// Shared book metadata (one CMS record, reused on Home, Books and Publications).
 // Buttons stay in the existing action row when their in-page panels are opened.
-function bookNotes(x,scope){
+function bookNotes(x,scope,lang=typeof document!=='undefined'?document.documentElement.lang:'en'){
   if(!x)return {buttons:'',panels:''};
-  const pl=document.documentElement.lang==='pl';
+  const pl=lang==='pl';
   const localized=(entry,key)=>String((pl&&entry[key+'_pl'])||entry[key]||'').trim();
   const endorsements=Array.isArray(x.endorsements)?x.endorsements.filter(e=>e&&String(e.name||'').trim()):[];
   const reviews=Array.isArray(x.reviews)?x.reviews.filter(r=>r&&String(r.reviewer||'').trim()&&localized(r,'citation')):[];
@@ -273,7 +274,7 @@ async function talksPage(){
         <div class="pub-title">${esc(x.title)}</div>
         <div class="meta">${esc(x.venue||'')}</div>
         ${x.description?`<p>${esc(x.description)}</p>`:''}
-        ${x.url?`<div class="publication-links">${link(x.url,guessLabel(x))}</div>`:''}
+        ${target?`<div class="publication-links">${link(target,guessLabel(x))}</div>`:''}
       </div>
       ${imageSlot}
     </article>`;

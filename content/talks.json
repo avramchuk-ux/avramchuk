@@ -2,6 +2,15 @@
   "page_intro": "Academic talks, public lectures, media appearances, public history, commentary, and policy-oriented writing.",
   "items": [
     {
+      "type": "Essays & commentary",
+      "title": "European Security Architecture: The History of a Concept",
+      "venue": "Mieroszewski Centre · Blog (in Polish)",
+      "date": "22 December 2026",
+      "description": "Essay on the historical roots of competing visions of European security, from the Cold War to the present.",
+      "url": "https://mieroszewski.pl/blog/europejska-architektura-bezpieczenstwa",
+      "link_label": "Read"
+    },
+    {
       "type": "Media & interviews",
       "title": "Martial Law in Poland and the Cold War",
       "venue": "Polish Press Agency (PAP) / Dzieje.pl",
